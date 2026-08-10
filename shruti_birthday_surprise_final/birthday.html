@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>💖 A Birthday Journey</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:Georgia,"Times New Roman",serif}
+body{background:#08050d;color:#fff;overflow:hidden}
+button{font:inherit}
+.music-btn{position:fixed;right:18px;top:18px;z-index:50;border:1px solid #ffb4d4;background:#1a1024cc;color:#fff;padding:9px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 6px 20px #0007}
+.music-btn.on{box-shadow:0 0 18px #ff79b2}
+.stage{display:none;width:100%;height:100dvh;min-height:560px;position:relative;overflow:hidden}
+.stage.active{display:flex}
+.center{width:min(1120px,94vw);height:100%;margin:auto;text-align:center;position:relative;z-index:5;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(12px,2vh,24px)}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none}
+.g1{width:260px;height:260px;background:#ff4b9a;left:-70px;top:10%}
+.g2{width:300px;height:300px;background:#7b4dff;right:-100px;bottom:-70px}
+h1{font-size:clamp(2rem,6vw,5rem);margin:.15em 0;color:#ffd4e8;text-shadow:0 0 25px #ff4d9a88}
+h2{font-size:clamp(1.3rem,3vw,2.3rem)}
+p{line-height:1.6;margin:.5em 0}
+.btn{border:1px solid #ff9dc7;background:linear-gradient(135deg,#ff3f86,#8d205d);color:white;padding:12px 22px;border-radius:999px;cursor:pointer;box-shadow:0 8px 30px #0008;transition:.25s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:.72rem;color:#ffc0dc}
+
+/* Stage 1 */
+#stage1{background:radial-gradient(circle at center,#21152a,#07050a 68%)}
+.light-string{position:absolute;inset:20px;display:flex;justify-content:space-between;pointer-events:none}
+.light-string span{width:7px;height:7px;border-radius:50%;background:#ffd78a;box-shadow:0 0 15px #ffd78a;animation:blink 1.2s infinite alternate}
+@keyframes blink{to{opacity:.25;transform:scale(.7)}}
+.gift{width:210px;height:170px;margin:20px auto;position:relative;cursor:pointer}
+.box{position:absolute;left:15px;bottom:0;width:180px;height:110px;background:linear-gradient(135deg,#29202d,#100b15);border:1px solid #b88a57;box-shadow:0 20px 45px #000}
+.box:after{content:"";position:absolute;left:75px;width:28px;height:100%;background:linear-gradient(90deg,#9b6830,#ffd58a,#9b6830)}
+.lid{position:absolute;left:0;top:35px;width:205px;height:40px;background:#18111d;border:1px solid #d0a061;z-index:3;transition:1s}
+.bow{position:absolute;left:82px;top:-25px;width:40px;height:40px;border-radius:50%;background:#e8b86d}
+.bow:before,.bow:after{content:"";position:absolute;width:65px;height:36px;background:#b9753f;border-radius:70% 20%}
+.bow:before{right:18px;transform:rotate(25deg)}.bow:after{left:18px;transform:rotate(-25deg)}
+.open .lid{transform:translateY(-120px) rotate(-8deg);opacity:0}
+.spark{position:fixed;pointer-events:none;z-index:20;animation:float 4s linear forwards}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+
+/* Stage 2 */
+#stage2{background:radial-gradient(circle at 50% 45%,#35174c,#090511 70%);align-items:center;justify-content:center}
+.cake{position:relative;width:330px;height:250px;margin:5px auto}
+.plate{position:absolute;left:5px;bottom:5px;width:320px;height:30px;border-radius:50%;background:linear-gradient(#fff,#bfb5c8);box-shadow:0 12px 30px #000}
+.layer1{position:absolute;left:32px;bottom:30px;width:266px;height:88px;border-radius:16px;background:linear-gradient(#c66b57,#753329);box-shadow:inset 0 -10px #0003}
+.layer2{position:absolute;left:47px;bottom:104px;width:236px;height:62px;border-radius:16px;background:linear-gradient(#d99075,#8d4739)}
+.cream{position:absolute;left:36px;bottom:153px;width:258px;height:50px;border-radius:50%;background:#fff5e9;box-shadow:0 8px #e7cfc0}
+.candles{position:absolute;left:62px;bottom:175px;width:205px;height:85px;z-index:5}
+.candle{position:absolute;bottom:0;width:19px;height:62px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 8px,#e95c7f 8px 16px)}
+.c1{left:18px}.c2{left:93px}.c3{left:168px}
+.flame{position:absolute;bottom:59px;width:19px;height:27px;background:radial-gradient(ellipse at center bottom,#fff 0 12%,#ffd34e 30%,#ff791b 65%,transparent 70%);filter:drop-shadow(0 0 12px #ffae00);animation:flicker .5s infinite alternate}
+.f1{left:18px}.f2{left:93px}.f3{left:168px}
+@keyframes flicker{to{transform:scale(1.12) rotate(3deg)}}
+.flame.off{opacity:0;animation:none}
+.smoke{position:absolute;bottom:55px;width:8px;height:34px;opacity:0;background:linear-gradient(transparent,#ddd,transparent);border-radius:50%}
+.smoke.show{animation:smoke 1.8s forwards}
+.s1{left:24px}.s2{left:99px}.s3{left:174px}
+@keyframes smoke{to{opacity:0;transform:translate(10px,-90px) scale(2)}}
+
+/* Stage 3 - fully contained, no bottom clipping */
+#stage3{background:#07050a;align-items:center;justify-content:center}
+.memory-bg{position:absolute;inset:0;background-position:center;background-size:cover;filter:blur(24px) brightness(.2);transform:scale(1.08);transition:background-image .6s}
+.vignette{position:absolute;inset:0;background:radial-gradient(circle,transparent 20%,#000c 100%)}
+.memory-center{width:min(1180px,96vw);height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:clamp(8px,1.5vh,18px);position:relative;z-index:3}
+.album{width:100%;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.6fr);gap:18px;align-items:center}
+.photo-frame{background:#f8f0e6;padding:10px 10px 34px;box-shadow:0 18px 55px #000c;transform:rotate(-1deg);transition:.35s;min-width:0}
+.photo-frame.change{transform:rotate(1deg) scale(.985)}
+.photo-frame img{width:100%;height:clamp(280px,55vh,560px);object-fit:contain;background:#111;display:block}
+.photo-caption{color:#35202d;font-weight:bold;text-align:center;margin-top:8px;font-size:clamp(.85rem,1.5vw,1.05rem)}
+.note{background:#fff4df;color:#3b2031;padding:22px;border-radius:4px;box-shadow:0 18px 50px #0009;transform:rotate(1deg);max-height:52vh;overflow:auto}
+.note h2{color:#a52c61;margin:8px 0;font-size:clamp(1.3rem,2.6vw,2.2rem)}
+.counter{letter-spacing:2px;font-size:.7rem;color:#a52c61}
+.nav{display:flex;justify-content:center;gap:8px;margin:10px 0;flex-wrap:wrap}
+.nav .btn{padding:10px 18px;font-size:.9rem}
+.thumbs{display:flex;gap:7px;overflow-x:auto;padding:4px;max-width:100%;scrollbar-width:thin}
+.thumb{width:65px;height:45px;object-fit:cover;border:2px solid transparent;opacity:.6;cursor:pointer;flex:0 0 auto}
+.thumb.active{border-color:#ff82b6;opacity:1;box-shadow:0 0 12px #ff82b6}
+.final{display:none;position:absolute;inset:0;z-index:10;align-items:center;justify-content:center;background:radial-gradient(circle,#24112d,#050309 75%);text-align:center;padding:25px}
+.final.show{display:flex}
+.final-box{max-width:700px}
+
+/* Laptop + phone safety */
+@media(max-width:800px){
+  body{overflow:hidden}
+  .album{grid-template-columns:1fr;gap:10px}
+  .photo-frame img{height:42vh}
+  .note{display:none}
+  .memory-center{padding:8px}
+  .eyebrow{font-size:.62rem}
+  .album{max-height:60vh}
+  .photo-frame{padding-bottom:25px}
+  .nav{margin:6px 0}
+  .thumb{width:58px;height:42px}
+}
+@media(max-height:700px) and (min-width:801px){
+  .memory-center{padding:5px}
+  .album{gap:12px}
+  .photo-frame img{height:48vh}
+  .photo-frame{padding-bottom:28px}
+  .note{padding:16px;max-height:45vh}
+  .nav{margin:6px 0}
+}
+</style>
+</head>
+<body>
+<button id="musicBtn" class="music-btn" onclick="toggleMusic()">🎵 Music: OFF</button>
+
+<section id="stage1" class="stage">
+  <div class="light-string"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="center">
+    <div class="eyebrow">A little birthday story</div>
+    <h1>Hey Shruti! ✨</h1>
+    <p>Something special is waiting for you...</p>
+    <div class="gift" id="gift"><div class="lid"><div class="bow"></div></div><div class="box"></div></div>
+    <button class="btn" onclick="openGift()">🎁 OPEN YOUR SURPRISE</button>
+  </div>
+</section>
+
+<section id="stage2" class="stage">
+  <div class="center">
+    <div class="eyebrow">Stage 02 • Make a wish</div>
+    <h1>🎂 Surprise!</h1>
+    <p>Three candles are waiting for you... 💖</p>
+    <div class="cake">
+      <div class="plate"></div><div class="layer1"></div><div class="layer2"></div><div class="cream"></div>
+      <div class="candles">
+        <div class="candle c1"></div><div class="candle c2"></div><div class="candle c3"></div>
+        <div class="flame f1" id="f1"></div><div class="flame f2" id="f2"></div><div class="flame f3" id="f3"></div>
+        <div class="smoke s1" id="s1"></div><div class="smoke s2" id="s2"></div><div class="smoke s3" id="s3"></div>
+      </div>
+    </div>
+    <button class="btn" onclick="blow()">💨 BLOW THE CANDLES</button>
+    <p id="wish">Take a deep breath and make a wish! ✨</p>
+  </div>
+</section>
+
+<section id="stage3" class="stage">
+  <div class="memory-bg" id="memoryBg"></div><div class="vignette"></div>
+  <div class="memory-center">
+    <div class="eyebrow">Stage 03 • A journey through our memories</div>
+    <h1>💖 Shruti's 3 Memories</h1>
+
+    <div class="album">
+      <div class="photo-frame" id="frame">
+        <img id="mainPhoto" src="photo1.jpg" alt="Birthday memory">
+        <div class="photo-caption" id="caption">A beautiful memory. 💕</div>
+      </div>
+      <div class="note">
+        <div class="counter" id="counter">MEMORY 01 / 03</div>
+        <h2 id="title">A Beautiful Beginning 🌸</h2>
+        <p id="text">Every beautiful story starts with one special moment.</p>
+        <p>And this one deserves a special place. ✨</p>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn" onclick="prev()">← Previous</button>
+      <button class="btn" onclick="next()">Next Memory →</button>
+      <button class="btn" onclick="finalReveal()">💌 One Last Thing</button>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+  <div class="final" id="final">
+    <div class="final-box">
+      <div class="eyebrow">The end of the journey...</div>
+      <h1>And after all these memories... 💖</h1>
+      <p style="font-size:1.25rem">I have one last thing to say.</p>
+      <h2>Happy Birthday, Shruti! 🎂✨</h2>
+      <p>Shruti, you are truly special. May your smile stay bright, your dreams come true, and your life be filled with beautiful memories.</p>
+      <p style="font-size:1.2rem">Always keep smiling. Always keep shining. ❤️</p>
+      <button class="btn" onclick="closeFinal()">← Back to memories</button>
+    </div>
+  </div>
+</section>
+
+<script>
+const memories=[
+ {p:"photo1.jpg",c:"A beautiful day worth remembering. 💕",t:"A Beautiful Beginning 🌸",x:"Every beautiful story starts with one special moment."},
+ {p:"photo2.jpg",c:"Another little moment to keep forever. ✨",t:"A Memory to Keep",x:"Some moments become our favorite memories without us even realizing it."},
+ {p:"photo3.jpg",c:"And one more reason to smile. ❤️",t:"Keep Shining",x:"May there always be many more beautiful days and memories ahead."}
+];
+let i=0,blown=false;
+const $=id=>document.getElementById(id);
+
+function stage(id){
+ document.querySelectorAll(".stage").forEach(x=>x.classList.remove("active"));
+ $(id).classList.add("active");
+}
+function openGift(){
+ startMusic();
+ $("gift").classList.add("open");confetti(70);
+ setTimeout(()=>{stage("stage2");confetti(35)},900);
+}
+function blow(){
+ if(blown)return;blown=true;
+ ["f1","f2","f3"].forEach(x=>$(x).classList.add("off"));
+ ["s1","s2","s3"].forEach(x=>$(x).classList.add("show"));
+ $("wish").textContent="✨ Wish made! Your memories are waiting...";
+ confetti(90);
+ setTimeout(()=>{stage("stage3");render();fireworks()},1800);
+}
+function render(){
+ const m=memories[i],frame=$("frame");
+ frame.classList.add("change");setTimeout(()=>frame.classList.remove("change"),350);
+ $("mainPhoto").src=m.p;$("caption").textContent=m.c;$("title").textContent=m.t;$("text").textContent=m.x;
+ $("counter").textContent=`MEMORY ${String(i+1).padStart(2,"0")} / 03`;
+ $("memoryBg").style.backgroundImage=`url("${m.p}")`;
+ const thumbs=$("thumbs");thumbs.innerHTML="";
+ memories.forEach((m,n)=>{
+   const im=document.createElement("img");
+   im.src=m.p;im.className="thumb"+(n===i?" active":"");
+   im.alt="Memory "+(n+1);im.onclick=()=>{i=n;render()};
+   thumbs.appendChild(im);
+ });
+}
+function next(){i=(i+1)%3;render()}
+function prev(){i=(i+2)%3;render()}
+function finalReveal(){$("final").classList.add("show");confetti(100);fireworks()}
+function closeFinal(){$("final").classList.remove("show")}
+function confetti(n){
+ const a=["🎉","✨","💖","💕","🎊","⭐","🎈"];
+ for(let j=0;j<n;j++){
+  const s=document.createElement("div");s.className="spark";
+  s.textContent=a[Math.floor(Math.random()*a.length)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=15+Math.random()*22+"px";
+  s.style.animationDuration=3+Math.random()*3+"s";
+  document.body.appendChild(s);setTimeout(()=>s.remove(),6500);
+ }
+}
+function fireworks(){
+ let n=0;const q=setInterval(()=>{
+  const f=document.createElement("div");f.className="firework";
+  f.style.left=(15+Math.random()*70)+"vw";f.style.top=(10+Math.random()*55)+"vh";
+  document.body.appendChild(f);setTimeout(()=>f.remove(),1600);
+  if(++n>10)clearInterval(q);
+ },450);
+}
+setInterval(()=>{
+ const h=document.createElement("div");h.className="spark";
+ h.textContent=["❤️","💖","💕","✨"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";h.style.bottom="-30px";
+ h.style.animationDuration=4+Math.random()*4+"s";
+ document.body.appendChild(h);setTimeout(()=>h.remove(),8000);
+},700);
+
+
+const birthdayAudio = new Audio("birthday-music.mp3");
+birthdayAudio.loop = true;
+birthdayAudio.volume = 0.45;
+let musicOn = false;
+
+function startMusic(){
+  birthdayAudio.play().then(()=>{
+    musicOn = true;
+    $("musicBtn").textContent="🎵 Music: ON";
+    $("musicBtn").classList.add("on");
+  }).catch(()=>{
+    $("musicBtn").textContent="🎵 Tap for Music";
+  });
+}
+function stopMusic(){
+  birthdayAudio.pause();
+  musicOn = false;
+  $("musicBtn").textContent="🎵 Music: OFF";
+  $("musicBtn").classList.remove("on");
+}
+function toggleMusic(){
+  if(musicOn) stopMusic(); else startMusic();
+}
+
+stage("stage1");
+</script>
+</body>
+</html>
